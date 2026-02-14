@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe6ea 0%, #fef0f3 100%);
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Big Valentine's Text */
+        .valentine-text {
+            font-size: clamp(2rem, 8vw, 5rem); /* Responsive size */
+            color: #d62828;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease forwards;
+        }
+        .valentine-text span {
+            color: #f77f00;
+        }
+
+        /* Pulsing Heart */
+        .heart {
+            position: relative;
+            width: 120px;
+            height: 110px;
+            margin-bottom: 40px;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 62px;
+            height: 95px;
+            border-radius: 60px 60px 0 0;
+            background-color: #e63946;
+            box-shadow: 0 2px 10px rgba(230,57,70,0.3);
+        }
+        .heart::before {
+            left: 60px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Flowers Container */
+        .flowers {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Flower Styles (Different Colors) */
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: float 3s infinite ease-in-out alternate;
+        }
+        .flower:nth-child(1) { animation-delay: 0s; }
+        .flower:nth-child(2) { animation-delay: 0.5s; }
+        .flower:nth-child(3) { animation-delay: 1s; }
+        .flower:nth-child(4) { animation-delay: 1.5s; }
+
+        .petals {
+            position: relative;
+            width: 70px;
+            height: 70px;
+        }
+        .petal {
+            position: absolute;
+            width: 25px;
+            height: 45px;
+            border-radius: 50%;
+        }
+        /* Pink Flower */
+        .flower.pink .petal { background-color: #ff9eaa; }
+        .flower.pink .center { background-color: #ffd166; }
+        /* Red Flower */
+        .flower.red .petal { background-color: #e76f51; }
+        .flower.red .center { background-color: #f4a261; }
+        /* Purple Flower */
+        .flower.purple .petal { background-color: #9d4edd; }
+        .flower.purple .center { background-color: #c77dff; }
+        /* Yellow Flower */
+        .flower.yellow .petal { background-color: #e9c46a; }
+        .flower.yellow .center { background-color: #f4a261; }
+
+        .petal:nth-child(1) { top: 0; left: 22px; }
+        .petal:nth-child(2) { top: 18px; right: 0; transform: rotate(45deg); }
+        .petal:nth-child(3) { bottom: 0; left: 22px; transform: rotate(90deg); }
+        .petal:nth-child(4) { top: 18px; left: 0; transform: rotate(-45deg); }
+        .center {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+        .stem {
+            width: 7px;
+            height: 90px;
+            background-color: #2a9d8f;
+            border-radius: 3px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Big Valentine's Text -->
+    <div class="valentine-text">Happy Valentine's Day <span>Ganda 😘</span></div>
+
+    <!-- Pulsing Heart -->
+    <div class="heart"></div>
+
+    <!-- Colorful Flowers -->
+    <div class="flowers">
+        <div class="flower pink">
+            <div class="petals">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+        <div class="flower red">
+            <div class="petals">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+        <div class="flower purple">
+            <div class="petals">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+        <div class="flower yellow">
+            <div class="petals">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+    </div>
+</body>
+</html>
